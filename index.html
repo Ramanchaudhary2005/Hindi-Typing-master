@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hindi Typing Master (Kriti Dev)</title>
+    <meta name="description" content="Hindi Typing Master for Kriti Dev with tests, tutor, WPM, errors, timer." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Optional: load a Devanagari-capable font as fallback if Kriti Dev isn't installed -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Hindi Typing Master</h1>
+      <p class="subtitle">Kriti Dev compatible • Tests • Tutor • WPM • Errors • Timer</p>
+    </header>
+
+    <main class="app-main">
+      <section class="controls">
+        <div class="control-group">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="paragraphSelect">Paragraph</label>
+          <select id="paragraphSelect">
+            <option value="random">Random</option>
+          </select>
+        </div>
+
+        <div class="control-group toggle">
+          <label for="tutorToggle">Tutor mode</label>
+          <input type="checkbox" id="tutorToggle" />
+        </div>
+
+        <div class="control-group">
+          <label for="durationSelect">Duration</label>
+          <select id="durationSelect">
+            <option value="1">1 min</option>
+            <option value="3">3 min</option>
+            <option value="5" selected>5 min</option>
+            <option value="10">10 min</option>
+          </select>
+        </div>
+
+        <div class="control-buttons">
+          <button id="btnLoad">Load</button>
+          <button id="btnReset" class="secondary">Reset</button>
+          <button id="btnNext" class="secondary">Next</button>
+          <button id="btnStartTest" class="primary">Start Test</button>
+          <button id="btnStopTest" class="danger" disabled>Stop</button>
+        </div>
+      </section>
+
+      <section class="test-card">
+        <div class="test-left">
+          <div class="display">
+            <div class="target" id="targetText" aria-live="polite"></div>
+            <div class="tutor" id="tutorPanel" hidden>
+              <div class="tutor-line">
+                <strong>Next char:</strong>
+                <span id="tutorNextChar">—</span>
+              </div>
+              <div class="tutor-line" id="tutorHintLine" hidden>
+                <strong>Hint:</strong>
+                <span id="tutorHint">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="type-box">
+            <div class="type-wrapper">
+              <textarea id="typeInput" class="kruti" placeholder="Start typing here..." autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+              <div class="typed-overlay" id="typedText" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <aside class="test-right">
+          <div class="time-panel">
+            <div class="time-title">Time</div>
+            <div class="time-big" id="timeBig">05:00</div>
+            <div class="time-pie" id="timePie"></div>
+          </div>
+          <div class="side-buttons">
+            <button id="btnNextSide" class="primary">Next</button>
+            <button id="btnCancelSide" class="secondary">Cancel</button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="keyboard-section">
+        <div class="keyboard-controls">
+          <label class="checkbox"><input type="checkbox" id="renderWithMap" checked /> Render typed using KrutiDev map</label>
+        </div>
+        <div id="virtualKeyboard" class="keyboard"></div>
+      </section>
+
+      <section class="stats">
+        <div class="stat"><span class="label">Time</span><span id="statTime">0.0s</span></div>
+        <div class="stat"><span class="label">WPM</span><span id="statWpm">0</span></div>
+        <div class="stat"><span class="label">Errors</span><span id="statErrors">0</span></div>
+        <div class="stat"><span class="label">Accuracy</span><span id="statAccuracy">100%</span></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>
+        Tip: For best results install and select a Kriti Dev font (e.g. "Kruti Dev 010") on your system and browser. This app will fall back to Devanagari fonts if unavailable.
+      </small>
+    </footer>
+
+    <script src="./data/paragraphs.js"></script>
+    <script src="./data/keymap-krutidev.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
+
